@@ -137,6 +137,8 @@ const MAPD=`住宿|Hibiki West||
 咖啡廳 輕食|% ARABICA Niseko||
 咖啡廳 輕食|CACAO CROWN||
 咖啡廳 輕食|cafe if...||
+咖啡廳 輕食|Niseko Sanroku Parlor||https://maps.app.goo.gl/ZqALJcfwSbsyyAir5
+咖啡廳 輕食|BYRON BAY coffee co niseko||https://maps.app.goo.gl/JsZSsVUoDodE1nkB6
 咖啡廳 輕食|Pierre Herme 新雪谷花園柏悅酒店||
 超市 超商|Lawson Niseko Hirafu||
 超市 超商|Seicomart Niseko Hirafu||
@@ -192,7 +194,7 @@ const TEAM=[["珉瑄小組",[["珉瑄","小組長、物理治療師、ATINY",1,0
 V.team=()=>`<h2>小分隊</h2>`+TEAM.map(([g,m])=>`<h3 style="margin:18px 0 10px">${g}（${m.length} 人）</h3>`+m.map(([n,x,d,i])=>`<div class="card person"><img src="${PIC[i]}" alt="${n}"><div><h3>${n}${d?`<span class="pill">司機</span>`:""}</h3><div>${x}</div></div></div>`).join("")).join("");
 
 const FOODC=["餐廳","雪場餐廳","咖啡廳 輕食"];
-const place=([c,n,t,u])=>`<div class="card"><h3>${n}</h3><div class="tag">${c}</div>${t?`<div>${t}</div>`:""}${FOODC.includes(c)&&!/\d:\d\d/.test(t)?`<div class="tag">營業時間與公休日：待確認</div>`:""}${btn(n+" 北海道")}${u?`<a class="btn ghost" href="${u}" target="_blank" rel="noopener">相關連結</a>`:""}</div>`;
+const place=([c,n,t,u])=>`<div class="card"><h3>${n}</h3><div class="tag">${c}</div>${t?`<div>${t}</div>`:""}${btn(n+" 北海道")}${u?`<a class="btn ghost" href="${u}" target="_blank" rel="noopener">相關連結</a>`:""}</div>`;
 V.map=()=>`<h2>地圖與導航</h2><a class="btn" href="${MYMAPS}" target="_blank" rel="noopener">開啟我的 Google 地圖</a><div class="chips" style="margin-top:10px">${["全部",...CATS].map(c=>`<button class="${c==cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div>${MAPD.filter(r=>cat=="全部"||r[0]==cat).map(place).join("")}`;
 const STAY={"佳俞小隊":[
 ["手稻 Airbnb｜Sapporo Teine House","2026/12/24 – 12/26","兩晚","入住：佳俞小隊",[["Airbnb 房源","https://www.airbnb.com.tw/rooms/1498867049095098671?adults=4&check_in=2026-12-24&check_out=2026-12-26"],["Google 地圖","https://maps.app.goo.gl/PaHTBYhNYkbneXJN8"]]],
